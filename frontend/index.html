@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Электронный журнал курсантов</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Декоративный фон (ЗРК «Оса» — замените на реальное фото в assets/osa-bg.jpg) -->
+  <div class="bg-decor" id="bgDecor"></div>
+
+  <!-- Боковая навигация -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">★</div>
+      <div class="brand-text">ЭЖК</div>
+      <div class="brand-sub">Электронный журнал<br>курсантов</div>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav">
+      <a href="#dashboard" class="nav-item" data-page="dashboard">
+        <span class="nav-icon">📊</span><span class="nav-label">Главная</span>
+      </a>
+      <a href="#grades" class="nav-item" data-page="grades">
+        <span class="nav-icon">📝</span><span class="nav-label">Оценки</span>
+      </a>
+      <a href="#cadets" class="nav-item" data-page="cadets">
+        <span class="nav-icon">👥</span><span class="nav-label">Курсанты</span>
+      </a>
+      <a href="#tasks" class="nav-item" data-page="tasks">
+        <span class="nav-icon">✅</span><span class="nav-label">Задачи / Звёзды</span>
+      </a>
+      <a href="#rewards" class="nav-item" data-page="rewards">
+        <span class="nav-icon">🏅</span><span class="nav-label">Поощрения</span>
+      </a>
+      <a href="#punishments" class="nav-item" data-page="punishments">
+        <span class="nav-icon">⚠️</span><span class="nav-label">Взыскания</span>
+      </a>
+      <a href="#duties" class="nav-item" data-page="duties">
+        <span class="nav-icon">🗓️</span><span class="nav-label">График нарядов</span>
+      </a>
+      <a href="#admin" class="nav-item nav-admin" data-page="admin">
+        <span class="nav-icon">🔧</span><span class="nav-label">Админ-панель</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer" id="sidebarFooter">
+      <div class="user-badge" id="userBadge">Гость</div>
+      <button class="btn-logout" id="btnLogout">Выйти</button>
+    </div>
+  </aside>
+
+  <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Меню">≡</button>
+
+  <!-- Основное содержимое -->
+  <main class="main-content" id="mainContent">
+    <!-- Вход / активация (overlay) -->
+    <section id="pageAuth" class="page">
+      <div class="auth-card">
+        <div class="auth-header">Вход в журнал</div>
+        <div class="tab-group">
+          <button class="tab active" data-tab="login">Вход</button>
+          <button class="tab" data-tab="activate">Активация кода</button>
+        </div>
+        <form id="formLogin" class="auth-form active-form">
+          <div class="field">
+            <label>Логин</label>
+            <input type="text" name="username" placeholder="cadet1" required />
+          </div>
+          <div class="field">
+            <label>Пароль</label>
+            <input type="password" name="password" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Войти</button>
+        </form>
+        <form id="formActivate" class="auth-form">
+          <div class="field">
+            <label>Код активации (8 символов)</label>
+            <input type="text" name="code" placeholder="АБВГ1234" maxlength="8" required />
+          </div>
+          <div class="field">
+            <label>Логин</label>
+            <input type="text" name="username" placeholder=" cadet_new" required />
+          </div>
+          <div class="field">
+            <label>Пароль (мин. 8 символов)</label>
+            <input type="password" name="password" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Активировать</button>
+        </form>
+        <div class="auth-hint" id="authHint">Тестовый логин: admin1 / пароль: Password123!</div>
+      </div>
+    </section>
+
+    <!-- Дашборд -->
+    <section id="pageDashboard" class="page hidden">
+      <header class="page-header">
+        <h1>Главная</h1>
+        <div class="user-greeting" id="userGreeting"></div>
+      </header>
+      <div class="grid grid-4">
+        <div class="stat-card">
+          <div class="stat-value" id="statAvg">-</div>
+          <div class="stat-label">Средний балл</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statStars">-</div>
+          <div class="stat-label">Звёзд на счету</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statTasks">-</div>
+          <div class="stat-label">Выполнено задач</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statDuties">-</div>
+          <div class="stat-label">Наряд(ов) отбыто</div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Последние уведомления</h2>
+        <div id="notificationsList" class="notifications-list">Загрузка…</div>
+      </div>
+    </section>
+
+    <!-- Оценки -->
+    <section id="pageGrades" class="page hidden">
+      <header class="page-header"><h1>Оценки</h1></header>
+      <div class="toolbar">
+        <select id="gradeFilterGroup" class="input-sel"><option>Все группы</option></select>
+        <select id="gradeFilterSubject" class="input-sel"><option>Все предметы</option></select>
+        <input type="date" id="gradeFilterFrom" class="input" />
+        <input type="date" id="gradeFilterTo" class="input" />
+        <button class="btn btn-secondary" id="btnGradesRefresh">Обновить</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Курсант</th><th>Группа</th><th>Предмет</th><th>Оценка</th><th>Дата</th><th>Преподаватель</th></tr>
+          </thead>
+          <tbody id="gradesBody"></tbody>
+        </table>
+      </div>
+      <div class="stats-row"><b>Средний балл:</b> <span id="gradesAvg">-</span> &nbsp;|&nbsp; <b>Всего:</b> <span id="gradesCount">-</span></div>
+      <div class="grade-actions" id="gradeActions" style="display:none;margin-top:12px;">
+        <h3>Добавить оценку (ст.グループ / админ)</h3>
+        <form id="formGradeAdd" class="form-inline">
+          <div class="field"><label>Курсант</label><select id="gAddCadet" class="input-sel" required></select></div>
+          <div class="field"><label>Предмет</label><select id="gAddSubject" class="input-sel" required></select></div>
+          <div class="field"><label>Оценка</label><select id="gAddGrade" class="input-sel" required>
+            <option value="5">5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option>
+          </select></div>
+          <div class="field"><label>Дата</label><input type="date" id="gAddDate" class="input" required /></div>
+          <button type="submit" class="btn btn-primary">Начислить</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Курсанты -->
+    <section id="pageCadets" class="page hidden">
+      <header class="page-header"><h1>Курсанты</h1></header>
+      <div class="toolbar">
+        <select id="cadetFilterGroup" class="input-sel"><option>Все группы</option></select>
+        <input type="text" id="cadetSearch" class="input" placeholder="Поиск по ФИО…" />
+        <button class="btn btn-secondary" id="btnCadetsRefresh">Обновить</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>ФИО</th><th>Группа</th><th>Дата рожд.</th><th>Регистрация</th><th>Проживание</th><th>Звание</th></tr>
+          </thead>
+          <tbody id="cadetsBody"></tbody>
+        </table>
+      </div>
+      <div class="cadet-actions" id="cadetActions" style="display:none;margin-top:12px;">
+        <h3>Добавить / редактировать курсанта</h3>
+        <form id="formCadet" class="form-inline">
+          <div class="field"><label>ФИО</label><input type="text" id="cAddName" class="input" required /></div>
+          <div class="field"><label>Группа</label><select id="cAddGroup" class="input-sel"></select></div>
+          <div class="field"><label>Дата рождения</label><input type="date" id="cAddBirth" class="input" required /></div>
+          <div class="field"><label>Адрес регистрации</label><input type="text" id="cAddReg" class="input" /></div>
+          <div class="field"><label>Адрес проживания</label><input type="text" id="cAddRes" class="input" /></div>
+          <div class="field"><label>Воинское звание</label><input type="text" id="cAddRank" class="input" value="Курсант" /></div>
+          <input type="hidden" id="cAddId" />
+          <button type="submit" class="btn btn-primary">Сохранить</button>
+          <button type="button" class="btn btn-outline" id="btnCadetCancel">Отмена</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Задачи / звёзды -->
+    <section id="pageTasks" class="page hidden">
+      <header class="page-header"><h1>Выполненные задачи</h1></header>
+      <div class="toolbar">
+        <input type="text" id="taskSearch" class="input" placeholder="Поиск задач…" />
+        <button class="btn btn-secondary" id="btnTasksRefresh">Обновить</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Задача</th><th>Предмет</th><th>Срок</th><th>Статус</th><th>Звёзды</th><th>Действие</th></tr>
+          </thead>
+          <tbody id="tasksBody"></tbody>
+        </table>
+      </div>
+      <div class="task-actions" id="taskActions" style="display:none;margin-top:12px;">
+        <h3>Подтвердить выполнение и начислить звёзды</h3>
+        <form id="formTaskComplete" class="form-inline">
+          <div class="field"><label>Задача</label><select id="tAddTask" class="input-sel" required></select></div>
+          <div class="field"><label>Курсант</label><select id="tAddCadet" class="input-sel" required></select></div>
+          <div class="field"><label>Звёзды</label><input type="number" id="tAddStars" class="input" value="10" min="0" /></div>
+          <label class="checkbox"><input type="checkbox" id="tAddConfirmed" checked /> Подтверждено</label>
+          <button type="submit" class="btn btn-primary">Начислить</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Поощрения -->
+    <section id="pageRewards" class="page hidden">
+      <header class="page-header"><h1>Поощрения</h1></header>
+      <div class="rewards-catalog" id="rewardsCatalog">Загрузка…</div>
+      <div class="reward-exchange" id="rewardExchange" style="display:none;margin-top:16px;">
+        <h3>Обменять звёзды на поощрение</h3>
+        <form id="formRewardExchange" class="form-inline">
+          <div class="field"><label>Поощрение</label><select id="rAddReward" class="input-sel" required></select></div>
+          <div class="field"><label>Курсант</label><select id="rAddCadet" class="input-sel" required></select></div>
+          <button type="submit" class="btn btn-primary">Обменять</button>
+        </form>
+        <div id="exchangeResult" class="msg"></div>
+      </div>
+    </section>
+
+    <!-- Взыскания -->
+    <section id="pagePunishments" class="page hidden">
+      <header class="page-header"><h1>Взыскания</h1></header>
+      <div class="toolbar">
+        <select id="punishFilterCadet" class="input-sel"><option>Все курсанты</option></select>
+        <button class="btn btn-secondary" id="btnPunishRefresh">Обновить</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Курсант</th><th>Нарушение</th><th>Списание звёзд</th><th>Причина</th><th>Дата</th><th>Кем выдано</th></tr>
+          </thead>
+          <tbody id="punishmentsBody"></tbody>
+        </table>
+      </div>
+      <div class="punish-actions" id="punishActions" style="display:none;margin-top:12px;">
+        <h3>Выдать взыскание</h3>
+        <form id="formPunishAdd" class="form-inline">
+          <div class="field"><label>Курсант</label><select id="pAddCadet" class="input-sel" required></select></div>
+          <div class="field"><label>Тип взыскания</label><select id="pAddType" class="input-sel" required></select></div>
+          <div class="field"><label>Списание звёзд (0 = по умолчанию)</label><input type="number" id="pAddDeduction" class="input" min="0" /></div>
+          <div class="field"><label>Причина</label><input type="text" id="pAddReason" class="input" /></div>
+          <button type="submit" class="btn btn-primary">Выдать</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- График нарядов -->
+    <section id="pageDuties" class="page hidden">
+      <header class="page-header"><h1>График нарядов</h1></header>
+      <div class="toolbar">
+        <input type="date" id="dutyFrom" class="input" />
+        <input type="date" id="dutyTo" class="input" />
+        <button class="btn btn-secondary" id="btnDutiesRefresh">Обновить</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Наряд</th><th>Дата</th><th>Смена</th><th>Группа</th><th>Отбыто</th></tr>
+          </thead>
+          <tbody id="dutiesBody"></tbody>
+        </table>
+      </div>
+      <div class="duty-actions" id="dutyActions" style="display:none;margin-top:12px;">
+        <h3>Отметить отбытие наряда</h3>
+        <form id="formDutyComplete" class="form-inline">
+          <div class="field"><label>Наряд</label><select id="dAddDuty" class="input-sel" required></select></div>
+          <div class="field"><label>Курсант</label><select id="dAddCadet" class="input-sel" required></select></div>
+          <button type="submit" class="btn btn-primary">Отметить</button>
+        </form>
+      </div>
+      <div id="dutyStats" class="stat-card" style="margin-top:16px;"></div>
+    </section>
+
+    <!-- Админ-панель -->
+    <section id="pageAdmin" class="page hidden">
+      <header class="page-header"><h1>Админ-панель</h1></header>
+      <div class="admin-grid">
+        <div class="card">
+          <h3>Пользователи</h3>
+          <div class="table-wrap" style="max-height:300px;overflow:auto;">
+            <table class="data-table compact">
+              <thead><tr><th>Логин</th><th>Роль</th><th>Группа</th><th>Активен</th><th>Действие</th></tr></thead>
+              <tbody id="adminUsersBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Коды активации</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <input type="number" id="adminCodeCount" class="input" value="10" min="1" max="500" />
+            <input type="number" id="adminCodeTtl" class="input" value="30" min="1" placeholder="дней" />
+            <button class="btn btn-primary" id="btnAdminGenCodes">Сгенерировать коды</button>
+          </div>
+          <div class="table-wrap" style="max-height:220px;overflow:auto;">
+            <table class="data-table compact">
+              <thead><tr><th>Код</th><th>Статус</th><th>Использован</th><th>Истекает</th></tr></thead>
+              <tbody id="adminCodesBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Журнал действий</h3>
+          <div class="table-wrap" style="max-height:260px;overflow:auto;">
+            <table class="data-table compact">
+              <thead><tr><th>Время</th><th>Пользователь</th><th>Действие</th></tr></thead>
+              <tbody id="adminLogBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Статистика успеваемости по группам</h3>
+          <div id="adminGroupStats" class="msg">Загрузка…</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages/grades.js"></script>
+  <script src="js/pages/cadets.js"></script>
+  <script src="js/pages/tasks.js"></script>
+  <script src="js/pages/rewards.js"></script>
+  <script src="js/pages/punishments.js"></script>
+  <script src="js/pages/duties.js"></script>
+  <script src="js/pages/admin.js"></script>
+</body>
+</html>

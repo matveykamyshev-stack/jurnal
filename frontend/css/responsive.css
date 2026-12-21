@@ -1,0 +1,29 @@
+/* ================================================================
+   Адаптивность (планшет и телефон)
+   ================================================================ */
+@media (max-width: 900px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .sidebar { width: 240px; }
+  .main-content { margin-left: 240px; padding: 16px; }
+}
+
+@media (max-width: 640px) {
+  .mobile-menu-toggle { display: flex; }
+  .sidebar { transform: translateX(-100%); }
+  .sidebar-hidden { transform: translateX(-100%); }
+  .main-content { margin-left: 0; padding: 14px; }
+  .grid-4 { grid-template-columns: 1fr; }
+  .page-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .toolbar { flex-direction: column; }
+  .input-sel, .input { width: 100%; }
+  .form-inline { grid-template-columns: 1fr; }
+  .stat-card { grid-column: 1 / -1; }
+  .auth-card { margin: 20px 12px; padding: 24px 18px; }
+  .rewards-catalog { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .page-header h1 { font-size: 20px; }
+  .stat-value { font-size: 22px; }
+  .nav-item { font-size: 13px; padding: 10px 16px; }
+}

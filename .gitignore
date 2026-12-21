@@ -1,0 +1,10 @@
+# Корень проекта
+node_modules/
+.env
+*.log
+dist/
+build/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
