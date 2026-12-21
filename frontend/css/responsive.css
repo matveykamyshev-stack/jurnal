@@ -1,29 +1,34 @@
 /* ================================================================
-   Адаптивность (планшет и телефон)
+   Адаптивность нового UI/UX
    ================================================================ */
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .grid-4 { grid-template-columns: repeat(2, 1fr); }
-  .sidebar { width: 240px; }
-  .main-content { margin-left: 240px; padding: 16px; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 900px) {
+  :root { --sidebar-w: 240px; }
+  .main-content { padding: 20px 18px 50px; }
+}
+
+@media (max-width: 720px) {
   .mobile-menu-toggle { display: flex; }
-  .sidebar { transform: translateX(-100%); }
-  .sidebar-hidden { transform: translateX(-100%); }
-  .main-content { margin-left: 0; padding: 14px; }
-  .grid-4 { grid-template-columns: 1fr; }
-  .page-header { flex-direction: column; align-items: flex-start; gap: 8px; }
-  .toolbar { flex-direction: column; }
-  .input-sel, .input { width: 100%; }
+  .sidebar { transform: translateX(-100%); box-shadow: var(--shadow-2); }
+  .sidebar.sidebar-open { transform: translateX(0); }
+  .main-content { margin-left: 0; padding: 16px 14px 48px; }
+  .topbar { padding: 0 14px 0 62px; }
+  .grid-4 { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .page-header { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .toolbar { flex-direction: column; align-items: stretch; }
+  .toolbar .input, .toolbar .input-sel, .toolbar .btn { width: 100%; }
   .form-inline { grid-template-columns: 1fr; }
-  .stat-card { grid-column: 1 / -1; }
-  .auth-card { margin: 20px 12px; padding: 24px 18px; }
   .rewards-catalog { grid-template-columns: 1fr; }
+  .stat-value { font-size: 24px; }
+  .toast { left: 14px; right: 14px; bottom: 14px; max-width: none; }
 }
 
 @media (max-width: 480px) {
+  .grid-4 { grid-template-columns: 1fr; }
   .page-header h1 { font-size: 20px; }
-  .stat-value { font-size: 22px; }
-  .nav-item { font-size: 13px; padding: 10px 16px; }
+  .auth-card { padding: 26px 20px; border-radius: 16px; }
+  .card { padding: 16px; }
 }

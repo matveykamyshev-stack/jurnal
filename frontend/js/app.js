@@ -27,9 +27,11 @@ document.querySelectorAll('.nav-item').forEach((a) => {
     if (!page) return;
     ui.setActiveNav(page);
     ui.showSection('page' + page.charAt(0).toUpperCase() + page.slice(1));
-    // mobil: закрыть меню после выбора
+    // на мобильных закрыть меню после выбора
     const sidebar = document.getElementById('sidebar');
-    if (sidebar) sidebar.classList.add('sidebar-hidden');
+    if (sidebar && window.matchMedia('(max-width: 720px)').matches) {
+      sidebar.classList.remove('sidebar-open');
+    }
     // инициализация страницы
     if (window.pages && window.pages[page]) {
       window.pages[page].init ? window.pages[page].init() : null;
@@ -42,7 +44,7 @@ const btnToggle = document.getElementById('mobileMenuToggle');
 const sidebar = document.getElementById('sidebar');
 if (btnToggle && sidebar) {
   btnToggle.addEventListener('click', () => {
-    sidebar.classList.toggle('sidebar-hidden');
+    sidebar.classList.toggle('sidebar-open');
   });
 }
 

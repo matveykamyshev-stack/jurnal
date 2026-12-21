@@ -26,7 +26,7 @@ export const authUI = {
           password: formLogin.password.value,
         });
         api.setToken(data.token);
-        await app.initApp();
+        await window.app.init();
       } catch (err) {
         ui.toast(err.message, 'err');
       }
@@ -49,6 +49,7 @@ export const authUI = {
 
     btnLogout.addEventListener('click', () => {
       setToken('');
+      document.body.classList.add('auth-mode');
       ui.showSection('pageAuth');
       ui.setActiveNav('');
       ui.setBadge('Гость');
@@ -58,6 +59,7 @@ export const authUI = {
 
   async showLogin() {
     setToken('');
+    document.body.classList.add('auth-mode');
     ui.showSection('pageAuth');
     ui.setBadge('Гость');
     const btn = document.getElementById('btnLogout');
@@ -66,7 +68,9 @@ export const authUI = {
 
   async showApp(user) {
     window.currentUser = user;
+    document.body.classList.remove('auth-mode');
     ui.setBadge(user.username + ' · ' + ui.roleLabel(user.role));
+    ui.setTopbarUser(user.username, user.role);
     document.getElementById('btnLogout').style.display = 'block';
     // админ-панель только для администратора
     const adminLink = document.querySelector('.nav-admin');

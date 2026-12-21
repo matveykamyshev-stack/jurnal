@@ -31,6 +31,19 @@ export const ui = {
     document.querySelectorAll('.nav-item').forEach((a) => a.classList.remove('active'));
     const link = document.querySelector(`.nav-item[data-page="${id}"]`);
     if (link) link.classList.add('active');
+    if (link) this.setTopbar(link.querySelector('.nav-label') ? link.querySelector('.nav-label').textContent : id);
+  },
+
+  setTopbar(title) {
+    const el = document.getElementById('topbarTitle');
+    if (el) el.textContent = title;
+  },
+
+  setTopbarUser(username, role) {
+    const roleEl = document.getElementById('topbarRole');
+    const av = document.getElementById('topbarAvatar');
+    if (roleEl) roleEl.textContent = this.roleLabel(role);
+    if (av) av.textContent = (username || '?').slice(0, 2).toUpperCase();
   },
 
   renderTable(tbody, rows, renderRow) {
